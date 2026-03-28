@@ -10,6 +10,10 @@
     <packaging>pom</packaging>
     <modules>
         <module>lab2_2_map</module>
+        <module>lab2_3_transport</module>
+        <module>lab2_3_graph</module>
+        <module>lab2_4_func_style</module>
+        <module>control_work_28.03.26</module>
     </modules>
 
     <properties>
@@ -17,5 +21,13 @@
         <maven.compiler.target>22</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies><!-- Source: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.21.1</version>
+            <scope>compile</scope>
+        </dependency></dependencies>
 
 </project>

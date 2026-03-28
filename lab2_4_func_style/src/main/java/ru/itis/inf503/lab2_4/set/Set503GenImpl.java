@@ -1,15 +1,16 @@
-package ru.itis.inf503.lab2_2;
+package ru.itis.inf503.lab2_4.set;
 
 import java.lang.reflect.Array;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
-public class Set503GenImpl<T> implements Set503gen<T>, Iterable<T> {
+public class Set503GenImpl<T> implements Set503gen<T> {
     private Object[] set;
     private int size = 0;
     private int current = 0;
 
-    @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {
             @Override
@@ -22,6 +23,8 @@ public class Set503GenImpl<T> implements Set503gen<T>, Iterable<T> {
             }
         };
     }
+
+
 
     public Set503GenImpl() {
         this.set = new Object[3];
@@ -91,6 +94,36 @@ public class Set503GenImpl<T> implements Set503gen<T>, Iterable<T> {
         return temp;
     }
 
+    @Override
+    public <R> List<R> collect(Function<T, R> function) {
+        List<R> result = new ArrayList<>();
+        for(int i = 0; i < size; i++) {
+            result.add(function.apply((T) set[i]));
+        }
+        return List.of();
+    }
+
+public List<T> sort(Comparator<T> comparator) {
+        T[] massivT = (T[]) toArray();
+        Arrays.sort(massivT,comparator);
+        List<T> result = new ArrayList<>(List.of(massivT));
+        return result;
+}
+    public Set503gen<T> filter(Predicate<T> predicate){
+        Set503gen<T> result = new Set503GenImpl<T>();
+        for (int i = 0; i < size; i++) {
+            if (predicate.test((T)set[i]))
+                result.add((T) set[i]);
+        }
+        return result;
+    }
+
+    public void forEach(Consumer<T> consumer) {
+        for(int i = 0; i < size; i++) {
+            consumer.accept((T)set[i]);
+        }
+    }
+
     public T[] toArray(T clazz) {
         T[] temp = (T[]) Array.newInstance(clazz.getClass(),size);
         System.arraycopy(set, 0, temp, 0, size);
@@ -105,4 +138,5 @@ public class Set503GenImpl<T> implements Set503gen<T>, Iterable<T> {
         }
         return sb.toString();
     }
+
 }

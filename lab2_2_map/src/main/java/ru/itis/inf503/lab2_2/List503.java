@@ -5,7 +5,7 @@ public interface List503<T> {
     boolean isEmpty();
     boolean contains(T o);
     void add(T o);
-    void add(T o, int position);
+    void addP(T o, int position);
     T remove(int position);
     void clear();
     T get(int position);

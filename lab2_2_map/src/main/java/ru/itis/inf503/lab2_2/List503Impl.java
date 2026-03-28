@@ -36,7 +36,7 @@ public class List503Impl<T> implements List503<T> {
         }
     }
 
-    public void add(T elem, int position) {
+    public void addP(T elem, int position) {
         if (position == 0) {
             Node newNode = new Node(elem);
             newNode.next = first;
